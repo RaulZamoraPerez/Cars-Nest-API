@@ -1,3 +1,4 @@
+ # Car dealship
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
@@ -20,9 +21,64 @@
 </p>
 
 
-# Car dealship
+## Tecnologías
 
-Populate DB - Seed
+- NestJS (v11)
+- TypeScript
+- class-validator + class-transformer
+- UUID para ids
+
+
+
+## Instalación
+
+1. Clona el repositorio
+2. Instala dependencias:
+
+```powershell
+npm install
 ```
- http://localhost:3000/seed
+
+## Scripts útiles
+
+Los scripts disponibles en `package.json`:
+
+- `npm run start` - Inicia la app en modo producción
+- `npm run start:dev` - Inicia con watch (desarrollo)
+- `npm run start:debug` - Inicia en modo debug
+- `npm run build` - Compila TypeScript
+- `npm run lint` - Ejecuta eslint y arregla problemas
+- `npm run test` - Ejecuta tests (jest)
+- `npm run test:e2e` - Ejecuta tests end-to-end
+
+Ejemplo (PowerShell):
+
+```powershell
+npm run start:dev
 ```
+
+
+Poblar datos de ejemplo (seed):
+
+```powershell
+curl http://localhost:3000/seed
+```
+
+## Validación y respuestas de error
+
+La aplicación usa una tubería global de validación (ValidationPipe) con las opciones:
+
+- `whitelist: true` — elimina propiedades no declaradas en los DTOs
+- `forbidNonWhitelisted: true` — rechaza requests que contengan propiedades extras
+
+Por tanto, los bodies deben ajustarse a los DTOs:
+
+- `CreateBrandDto` => { name: string }
+- `CreateCarDto` => { brand: string, model: string }
+
+
+
+
+
+
+
