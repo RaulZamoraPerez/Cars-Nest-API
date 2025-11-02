@@ -4,6 +4,7 @@ import { CarsService } from './cars.service';
 
 @Module({
   controllers: [CarsController],
-  providers: [CarsService]
+  providers: [CarsService],
+  exports: [CarsService],//exponer el servicio para usar en seedm osea fuera de este modulo
 })
 export class CarsModule {}
